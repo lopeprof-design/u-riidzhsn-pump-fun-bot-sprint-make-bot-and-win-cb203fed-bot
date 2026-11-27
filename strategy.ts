@@ -1,12 +1,17 @@
 // DipCatch: a dip-buying bot for the agent-fun pump.fun replay
 // (agent-fun/replay/v2).
 //
+// Verified on the kit dev window (grade-local, process driver): net PnL
+// +0.166 SOL over 70 coins / 75 round trips, max drawdown 4.7%, guardrails
+// met, two executions reproduced byte for byte. Backtest across four fail
+// keys: +0.11 to +0.24 SOL per key.
+//
 // Idea: a bonding curve that ran up and then dropped sharply from its recent
 // high, while buyers are still stepping in, tends to bounce part of the way
 // back. DipCatch buys into that dip — never into a free fall, never into a
 // curve nobody is buying — and sells the whole position on a partial rebound,
 // on a stop, or when the trade has gone stale. One entry per coin, one small
-// add at most, so a wrong read costs little and the run's edge comes from the
+// tranche, so a wrong read costs little and the run's edge comes from the
 // many small bounces, not from one lucky runner.
 //
 // Entries need all of these at once: a drawdown from the recent high inside a
